@@ -42,7 +42,9 @@ const ball = {
 
 const keys = {};
 
-document.addEventListener('keydown', (e) => {
+// キー入力イベントの追加（キャンバスにフォーカスを設定）
+window.addEventListener('keydown', (e) => {
+    e.preventDefault(); // デフォルト動作を防ぐ
     keys[e.key] = true;
     if (e.key === ' ') {
         if (gameState === 'waiting') {
@@ -57,8 +59,14 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-document.addEventListener('keyup', (e) => {
+window.addEventListener('keyup', (e) => {
+    e.preventDefault();
     keys[e.key] = false;
+});
+
+// ページロード時にフォーカスを設定
+window.addEventListener('load', () => {
+    canvas.focus();
 });
 
 function resetBall() {
