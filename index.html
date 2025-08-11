@@ -3,55 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Pages Site</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        p {
-            color: #666;
-            line-height: 1.6;
-            text-align: center;
-        }
-        .button {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            margin: 20px auto;
-            display: block;
-            width: fit-content;
-            transition: transform 0.2s;
-        }
-        .button:hover {
-            transform: translateY(-2px);
-        }
-    </style>
+    <title>Tennis Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to My GitHub Pages Site</h1>
-        <p>This site is hosted on GitHub Pages!</p>
-        <p>GitHub Pagesを使用して公開されたデモサイトです。</p>
-        <a href="https://github.com/yuzu255/my-github-pages-site" class="button">View on GitHub</a>
+    <div id="gameContainer">
+        <h1>🎾 Tennis Game</h1>
+        <div id="score">Player: 0 | Computer: 0</div>
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div id="gameOver"></div>
+        <button onclick="startGame()">New Game</button>
+        <button onclick="togglePause()">Pause/Resume</button>
+        <div id="instructions">
+            Use W/S or ↑/↓ keys to move your paddle
+        </div>
     </div>
+    
+    <script src="game.js"></script>
 </body>
 </html>
